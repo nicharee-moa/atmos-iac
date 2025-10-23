@@ -1,0 +1,65 @@
+components:
+  terraform:
+    command: tofu            # 👈 ใช้ OpenTofu แทน terraform
+    base_path: "components/tofu"
+    apply_auto_approve: false
+    deploy_run_init: true
+    init_run_reconfigure: true
+    auto_generate_backend_file: false
+    init:
+      pass_vars: false
+    backend:
+      local:
+        path: "terraform-state/{tenant}/{project}/{environment}/{component}/terraform.tfstate"
+    workspace:
+      enabled: true
+      base_path: "workspaces"
+      name_pattern: "{tenant}-{project}-{stage}"
+  
+  helmfile:
+    base_path: "components/aws/helmfile"
+    use_eks: true
+    kubeconfig_path: "/dev/shm"
+
+workflows:
+  terraform_output:
+    path: "terraform_output"
+
+stacks:
+  base_path: "stacks"
+  included_paths:
+    - "orgs/**/*"
+  excluded_paths:
+    - "**/_defaults.yaml"
+  name_template: "{{.vars.tenant}}-{{.vars.project}}-{{.vars.stage}}"
+
+logs:
+  file: "/dev/stderr"
+  level: Info
+
+# Validation schemas (for validating atmos stacks and components)
+schemas:
+  # https://json-schema.org
+  jsonschema:
+    # Can also be set using 'ATMOS_SCHEMAS_JSONSCHEMA_BASE_PATH' ENV var, or '--schemas-jsonschema-dir' command-line argument
+    # Supports both absolute and relative paths
+    base_path: "stacks/schemas/jsonschema"
+  # https://www.openpolicyagent.org
+  opa:
+    # Can also be set using 'ATMOS_SCHEMAS_OPA_BASE_PATH' ENV var, or '--schemas-opa-dir' command-line argument
+    # Supports both absolute and relative paths
+    base_path: "stacks/schemas/opa"
+    enabled: true
+
+settings:
+  list_merge_strategy: replace
+  terminal:
+    max_width: 120
+    pager: true
+    unicode: true
+    syntax_highlighting:
+      enabled: true
+      formatter: terminal
+      theme: dracula
+      line_numbers: true
+      wrap: false

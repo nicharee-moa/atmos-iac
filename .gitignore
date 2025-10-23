@@ -1,0 +1,31 @@
+# Atmos
+.atmos/
+iac/.atmos/
+
+# VSCode local settings
+.vscode/
+
+# Terraform local state
+**/.terraform/
+**/.terraform.lock.hcl
+**/.terraform.tfstate
+**/terraform.tfstate
+**/terraform.tfstate.*
+**/terraform.tfstate.d/
+
+# Terraform plan/var files
+**/*.planfile
+**/*.tfvars.json
+**/backend.tf.json
+**/providers_override.tf.json
+
+# Terraform providers (binary, docs, licenses from registry)
+**/terraform-provider-*.exe
+**/terraform-provider-*
+**/CHANGELOG.md
+**/LICENSE
+**/README.md
+**/*.lock
+
+# Cache / temp
+*.log

@@ -1,0 +1,23 @@
+components:
+  terraform:
+    aws/s3:                 # 👈 ใส่ prefix aws/s3 ตรงนี้ไปเลย
+      metadata:
+        component: aws/s3
+      settings:
+        validation:
+          validate-s3-component-with-jsonschema:
+            schema_type: jsonschema
+            schema_path: "aws/s3/validate-s3-component.json"
+            description: Validate 's3' component variables using JSON Schema
+          check-s3-component-config-with-opa-policy:
+            schema_type: opa
+            schema_path: "aws/validate-s3-component.rego"
+            disabled: false
+            module_paths:
+              - "catalog/constants"
+
+      vars:
+        company_name: kmitl
+        project_name: itm
+        service_name: storage
+        force_destroy: false

@@ -1,0 +1,44 @@
+{
+  "_comment": "Option 1: Validate only vars section (Recommended)",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "S3 Component Variables Schema",
+  "type": "object",
+  "properties": {
+    "vars": {
+      "type": "object",
+      "properties": {
+        "company_name": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+$"
+        },
+        "project_name": {
+          "type": "string", 
+          "pattern": "^[a-z0-9]+$"
+        },
+        "service_name": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "environment": {
+          "type": "string",
+          "enum": ["dev", "staging", "prod"]
+        },
+        "suffix": {
+          "type": "string",
+          "pattern": "^[0-9a-z]{3}$"
+        },
+        "force_destroy": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "company_name",
+        "project_name", 
+        "service_name",
+        "environment",
+        "suffix"
+      ]
+    }
+  },
+  "required": ["vars"]
+}

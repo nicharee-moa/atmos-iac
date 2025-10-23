@@ -1,0 +1,23 @@
+vars:
+  tenant: itm
+  project: is
+  stage: prod
+
+import:
+  - catalog/aws/s3/_defaults
+
+terraform:
+  providers:
+    aws:
+      region: ap-southeast-1
+      profile: itm-prod
+  backend_type: local
+  backend:
+    path: "terraform-state/itm/is"
+
+components:
+  terraform:
+    aws/s3:
+      vars:
+        environment: prod
+        suffix: "001"
